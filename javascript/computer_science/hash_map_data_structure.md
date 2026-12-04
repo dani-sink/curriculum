@@ -102,8 +102,7 @@ Now if we wanted to get a value using a key:
 
 1. To retrieve the value, we hash the key and calculate the index of its bucket.
 1. If the bucket is not empty, then we go to that bucket.
-1. Now we compare if the node's key is the same key that was used for the retrieval.
-1. If it is, then we can return the node's value. Otherwise, we return `null`.
+1. Now we walk through the nodes in that bucket, comparing each node's key with the key used for the retrieval. If one matches, we return that node's value. If none match, we return `null`.
 
 Maybe you are wondering, why are we comparing the keys if we already found the index of that bucket? Remember, a hash code is just the location. Different keys might generate the same hash code. We need to make sure the key is the same by comparing both keys that are inside the bucket.
 
